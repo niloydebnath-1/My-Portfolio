@@ -25,7 +25,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-center px-5 md:px-8 pt-24 pb-8 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center px-5 md:px-8 pt-20 pb-6 overflow-hidden"
     >
       {/* Background effects */}
       <div
@@ -37,41 +37,29 @@ export default function Hero() {
       />
       <div className="absolute inset-0 pointer-events-none grid-bg" />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-10">
+      <div className="relative z-10 max-w-[1200px] mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-8">
         {/* Main content */}
         <div className="max-w-xl w-full">
-          {/* Status badge */}
+          {/* Profile DP — circular with tilted ring & geometric accents */}
           <motion.div
             custom={0}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="inline-flex items-center gap-2 bg-cyan-400/8 border border-cyan-400/20 rounded-full px-4 py-2 text-sm text-cyan-400 font-mono mb-4"
+            className="mb-3"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)] animate-pulse" />
-            Available for opportunities
-          </motion.div>
-
-          {/* Profile DP — circular with tilted ring & geometric accents */}
-          <motion.div
-            custom={0.5}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="mb-4"
-          >
-            <div className="relative w-[172px] h-[172px] sm:w-[184px] sm:h-[184px] flex items-center justify-center group">
+            <div className="relative w-[156px] h-[156px] sm:w-[164px] sm:h-[164px] flex items-center justify-center group">
               {/* Ambient glow */}
               <div className="absolute inset-3 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-transparent blur-xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               {/* Circular portrait */}
-              <div className="relative z-10 w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] rounded-full overflow-hidden bg-[#0c111d] border-2 border-white/10 shadow-[0_14px_40px_rgba(0,0,0,0.55),0_0_0_1px_rgba(6,182,212,0.18)]">
+              <div className="relative z-10 w-[126px] h-[126px] sm:w-[134px] sm:h-[134px] rounded-full overflow-hidden bg-[#0c111d] border-2 border-white/10 shadow-[0_14px_40px_rgba(0,0,0,0.55),0_0_0_1px_rgba(6,182,212,0.18)]">
                 <Image
                   src="/profile.png"
                   alt="Niloy Debnath"
                   fill
                   priority
-                  sizes="(max-width: 640px) 140px, 150px"
+                  sizes="(max-width: 640px) 126px, 134px"
                   className="object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
@@ -106,11 +94,11 @@ export default function Hero() {
                   ry="145"
                   transform="rotate(-16 186 179)"
                   stroke="url(#dpRingGrad)"
-                  strokeWidth="3"
+                  strokeWidth="3.2"
                 />
 
                 {/* Top-right 3 '+' accent marks */}
-                <g stroke="#22d3ee" strokeWidth="4.2" strokeLinecap="round">
+                <g stroke="#22d3ee" strokeWidth="4.4" strokeLinecap="round">
                   <line x1="322" y1="26" x2="322" y2="40" />
                   <line x1="315" y1="33" x2="329" y2="33" />
 
@@ -122,7 +110,7 @@ export default function Hero() {
                 </g>
 
                 {/* Bottom-left 5 diagonal slash lines ///// */}
-                <g stroke="#38bdf8" strokeWidth="4.2" strokeLinecap="round">
+                <g stroke="#38bdf8" strokeWidth="4.4" strokeLinecap="round">
                   <line x1="14" y1="288" x2="24" y2="270" />
                   <line x1="26" y1="288" x2="36" y2="270" />
                   <line x1="38" y1="288" x2="48" y2="270" />
@@ -140,13 +128,13 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
           >
-            <p className="text-gray-400 text-base md:text-lg mb-1.5 font-light">
+            <p className="text-gray-400 text-base md:text-lg mb-1 font-light">
               Hi, I&apos;m
             </p>
-            <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold text-white leading-[1.05] tracking-tight mb-1.5 text-[clamp(38px,6.5vw,56px)]">
+            <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold text-white leading-[1.05] tracking-tight mb-1 text-[clamp(36px,5.5vw,52px)]">
               Niloy Debnath
             </h1>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold leading-[1.05] tracking-tight text-[clamp(30px,5vw,46px)]">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold leading-[1.05] tracking-tight text-[clamp(28px,4.5vw,44px)]">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
                 Full Stack
               </span>{" "}
@@ -160,7 +148,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-4 text-base md:text-[17px] text-gray-400 max-w-lg leading-relaxed font-light"
+            className="mt-3.5 text-[15px] md:text-base text-gray-400 max-w-lg leading-relaxed font-light"
           >
             Computer Science and Engineering student passionate about building
             scalable web applications, solving real-world problems, and creating
@@ -173,7 +161,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-7 flex flex-wrap gap-3 items-center"
+            className="mt-5 flex flex-wrap gap-3 items-center"
           >
             <Button asChild>
               <a href="#projects">
@@ -191,7 +179,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-6 flex items-center gap-4"
+            className="mt-4 flex items-center gap-4"
           >
             <a
               href="https://github.com/niloydebnath-1"
