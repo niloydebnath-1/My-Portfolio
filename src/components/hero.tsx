@@ -147,24 +147,27 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.45 }}
           className="order-first md:order-none flex items-center justify-center gap-6 shrink-0"
         >
-          {/* Circular DP — tilted outer ring, +++ & ///// accents */}
-          <div className="relative w-[220px] h-[220px] sm:w-[240px] sm:h-[240px] md:w-[295px] md:h-[295px] lg:w-[345px] lg:h-[345px] flex items-center justify-center group">
+          {/* Oval DP — portrait merged to tilted true ellipse border with outer +++ & ///// accents */}
+          <div className="relative w-[240px] h-[240px] sm:w-[260px] sm:h-[260px] md:w-[300px] md:h-[300px] lg:w-[350px] lg:h-[350px] flex items-center justify-center group">
             {/* Ambient glow */}
-            <div className="absolute inset-3 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-transparent blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/12 to-transparent blur-2xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-            {/* Circular portrait */}
-            <div className="relative z-10 w-[178px] h-[178px] sm:w-[194px] sm:h-[194px] md:w-[238px] md:h-[238px] lg:w-[280px] lg:h-[280px] rounded-full overflow-hidden bg-[#0c111d] border-2 border-white/10 shadow-[0_20px_55px_rgba(0,0,0,0.6),0_0_0_1px_rgba(6,182,212,0.18)]">
-              <Image
-                src="/profile.png"
-                alt="Niloy Debnath"
-                fill
-                priority
-                sizes="(max-width: 640px) 178px, (max-width: 768px) 194px, (max-width: 1024px) 238px, 280px"
-                className="object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-105"
-              />
+            {/* Tilted true-ellipse frame (rounded-[50%]) directly wrapping portrait without any gap */}
+            <div className="relative z-10 w-[92%] h-[81%] -rotate-[18deg] rounded-[50%] overflow-hidden bg-[#0c111d] shadow-[0_20px_55px_rgba(0,0,0,0.6),0_0_24px_rgba(6,182,212,0.16)]">
+              {/* Counter-rotated square container keeps portrait upright without distortion */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[108.7%] h-[123.5%] rotate-[18deg]">
+                <Image
+                  src="/profile.png"
+                  alt="Niloy Debnath"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 240px, (max-width: 768px) 260px, (max-width: 1024px) 300px, 350px"
+                  className="object-cover object-[50%_12%] transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
             </div>
 
-            {/* Tilted outer ring + top-right +++ + bottom-left ///// */}
+            {/* Crisp gradient ellipse border + outer geometric accents */}
             <svg
               className="absolute inset-0 w-full h-full z-20 pointer-events-none"
               viewBox="0 0 355 355"
@@ -173,31 +176,24 @@ export default function Hero() {
               aria-hidden="true"
             >
               <defs>
-                <linearGradient
-                  id="dpRingGrad"
-                  x1="30"
-                  y1="30"
-                  x2="325"
-                  y2="325"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.9" />
-                  <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.7" />
-                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.9" />
+                <linearGradient id="dpOvalStroke" x1="30" y1="30" x2="325" y2="325" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.95" />
+                  <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.95" />
                 </linearGradient>
               </defs>
 
               <ellipse
-                cx="186"
-                cy="179"
-                rx="164"
-                ry="145"
-                transform="rotate(-16 186 179)"
-                stroke="url(#dpRingGrad)"
-                strokeWidth="1.8"
+                cx="177.5"
+                cy="177.5"
+                rx="163"
+                ry="143.5"
+                transform="rotate(-18 177.5 177.5)"
+                stroke="url(#dpOvalStroke)"
+                strokeWidth="2.4"
               />
 
-              {/* Top-right 3 '+' accent marks */}
+              {/* Top-right 3 '+' accent marks outside the oval */}
               <g stroke="#22d3ee" strokeWidth="2.8" strokeLinecap="round">
                 <line x1="322" y1="26" x2="322" y2="38" />
                 <line x1="316" y1="32" x2="328" y2="32" />
@@ -209,13 +205,13 @@ export default function Hero() {
                 <line x1="316" y1="58" x2="328" y2="58" />
               </g>
 
-              {/* Bottom-left 5 diagonal slash lines ///// */}
+              {/* Bottom-left 5 diagonal slash lines ///// outside the oval */}
               <g stroke="#38bdf8" strokeWidth="2.8" strokeLinecap="round">
-                <line x1="16" y1="286" x2="25" y2="270" />
-                <line x1="27" y1="286" x2="36" y2="270" />
-                <line x1="38" y1="286" x2="47" y2="270" />
-                <line x1="49" y1="286" x2="58" y2="270" />
-                <line x1="60" y1="286" x2="69" y2="270" />
+                <line x1="10" y1="322" x2="19" y2="306" />
+                <line x1="21" y1="322" x2="30" y2="306" />
+                <line x1="32" y1="322" x2="41" y2="306" />
+                <line x1="43" y1="322" x2="52" y2="306" />
+                <line x1="54" y1="322" x2="63" y2="306" />
               </g>
             </svg>
           </div>
