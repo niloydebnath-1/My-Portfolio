@@ -128,9 +128,9 @@ export default function Contact() {
         }
       }
 
-      // Last-resort browser AJAX relay via FormSubmit (short 4.5s timeout so UI never stalls)
+      // Last-resort browser AJAX relay via FormSubmit (allow up to 60s when FormSubmit SMTP queue is slow)
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4500);
+      const timeoutId = setTimeout(() => controller.abort(), 60000);
       try {
         const fsRes = await fetch(
           "https://formsubmit.co/ajax/dniloy134@gmail.com",
@@ -143,8 +143,9 @@ export default function Contact() {
             body: JSON.stringify({
               name,
               email,
-              _subject: `Portfolio Contact: ${subject}`,
+              subject,
               message,
+              _subject: "Portfolio Contact Form",
               _captcha: "false",
             }),
             signal: controller.signal,
@@ -153,14 +154,18 @@ export default function Contact() {
 
         const fsData = (await fsRes.json().catch(() => null)) as {
           success?: string | boolean;
+          message?: string;
         } | null;
 
-        if (
-          fsRes.ok &&
-          (fsData?.success === true || fsData?.success === "true")
-        ) {
+        if (fsRes.ok && String(fsData?.success) === "true") {
           form.reset();
           setStatus("success");
+          return;
+        }
+
+        if (fsData?.message) {
+          setErrorMessage(fsData.message);
+          setStatus("error");
           return;
         }
       } finally {
@@ -365,6 +370,18 @@ export default function Contact() {
               </Button>
 
               <AnimatePresence mode="wait">
+                {status === "submitting" && (
+                  <motion.p
+                    key="contact-submitting"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="text-center text-xs text-gray-400 font-light"
+                  >
+                    Delivering your message, please wait a moment...
+                  </motion.p>
+                )}
+
                 {status === "success" && (
                   <motion.div
                     key="contact-success"
