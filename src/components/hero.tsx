@@ -98,11 +98,6 @@ export default function Hero() {
             </a>
           </Button>
           <Button variant="outline" asChild>
-            <a href="/resume.pdf" download="Resume_Niloy_Debnath.pdf" target="_blank" rel="noopener noreferrer">
-              Download Resume
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
             <a href="#contact">Contact Me</a>
           </Button>
         </motion.div>

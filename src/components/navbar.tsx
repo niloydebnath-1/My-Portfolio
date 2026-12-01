@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -53,18 +53,6 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li>
-            <a
-              href="/resume.pdf"
-              download="Resume_Niloy_Debnath.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-[#0a0a0f] bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2 rounded-full font-medium hover:shadow-[0_10px_30px_rgba(6,182,212,0.3)] hover:-translate-y-0.5 transition-all duration-300"
-            >
-              <Download size={14} />
-              Resume
-            </a>
-          </li>
         </ul>
 
         {/* Mobile menu button */}
@@ -104,22 +92,6 @@ export default function Navbar() {
                   </a>
                 </motion.li>
               ))}
-              <motion.li
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: navLinks.length * 0.05 }}
-              >
-                <a
-                  href="/resume.pdf"
-                  download="Resume_Niloy_Debnath.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-[#0a0a0f] bg-gradient-to-r from-cyan-500 to-blue-500 px-6 py-3 rounded-full font-medium mt-2"
-                >
-                  <Download size={14} />
-                  Download Resume
-                </a>
-              </motion.li>
             </ul>
           </motion.div>
         )}
