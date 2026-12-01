@@ -162,7 +162,7 @@ export default function Hero() {
                   fill
                   priority
                   sizes="(max-width: 640px) 240px, (max-width: 768px) 260px, (max-width: 1024px) 300px, 350px"
-                  className="object-cover object-[50%_12%] transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
             </div>
