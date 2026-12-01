@@ -56,6 +56,10 @@ const socialLinks = [
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
+const FORMSPREE_ENDPOINT = `https://formspree.io/f/${
+  process.env.NEXT_PUBLIC_FORMSPREE_ID || "xjywnybe"
+}`;
+
 export default function Contact() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -72,6 +76,12 @@ export default function Contact() {
     const message = String(formData.get("message") || "").trim();
     const honey = String(formData.get("_honey") || "").trim();
 
+    if (honey) {
+      form.reset();
+      setStatus("success");
+      return;
+    }
+
     setStatus("submitting");
     setErrorMessage("");
 
@@ -82,6 +92,52 @@ export default function Contact() {
     )}`;
     setFallbackMailto(mailtoHref);
 
+    // 1. Primary: Direct Formspree submission from browser (< 1s)
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
+    try {
+      const fpRes = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+          _subject: `Portfolio Contact: ${subject}`,
+        }),
+        signal: controller.signal,
+      });
+
+      const fpData = (await fpRes.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        errors?: Array<{ message?: string }>;
+      } | null;
+
+      if (fpRes.ok) {
+        form.reset();
+        setStatus("success");
+        return;
+      }
+
+      const validationMsg =
+        fpData?.errors?.[0]?.message || fpData?.error || "";
+      if (fpRes.status >= 400 && fpRes.status < 500 && validationMsg) {
+        setErrorMessage(validationMsg);
+        setStatus("error");
+        return;
+      }
+    } catch {
+      // Fall through to server-side /api/contact backup if configured
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    // 2. Backup: Server-side /api/contact (Gmail SMTP / Resend if configured on Vercel)
     try {
       const apiRes = await fetch("/api/contact", {
         method: "POST",
@@ -92,7 +148,6 @@ export default function Contact() {
       const apiData = (await apiRes.json().catch(() => null)) as {
         ok?: boolean;
         error?: string;
-        needsClientFallback?: boolean;
       } | null;
 
       if (apiRes.ok && apiData?.ok) {
@@ -101,84 +156,14 @@ export default function Contact() {
         return;
       }
 
-      if (!apiData?.needsClientFallback) {
-        setErrorMessage(
-          apiData?.error || "Could not send message. Please try again."
-        );
-        setStatus("error");
-        return;
-      }
-
-      // Optional browser-side Formspree relay if public ID is configured
-      const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-      if (formspreeId) {
-        const fpRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({ name, email, subject, message }),
-        });
-
-        if (fpRes.ok) {
-          form.reset();
-          setStatus("success");
-          return;
-        }
-      }
-
-      // Last-resort browser AJAX relay via FormSubmit (allow up to 60s when FormSubmit SMTP queue is slow)
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 60000);
-      try {
-        const fsRes = await fetch(
-          "https://formsubmit.co/ajax/dniloy134@gmail.com",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify({
-              name,
-              email,
-              subject,
-              message,
-              _subject: "Portfolio Contact Form",
-              _captcha: "false",
-            }),
-            signal: controller.signal,
-          }
-        );
-
-        const fsData = (await fsRes.json().catch(() => null)) as {
-          success?: string | boolean;
-          message?: string;
-        } | null;
-
-        if (fsRes.ok && String(fsData?.success) === "true") {
-          form.reset();
-          setStatus("success");
-          return;
-        }
-
-        if (fsData?.message) {
-          setErrorMessage(fsData.message);
-          setStatus("error");
-          return;
-        }
-      } finally {
-        clearTimeout(timeoutId);
-      }
-
       setErrorMessage(
-        "The external mail relay (FormSubmit) is currently unresponsive. Please send directly using your email app below."
+        apiData?.error ||
+          "Could not deliver your message right now. Please try the email option below."
       );
       setStatus("error");
     } catch {
       setErrorMessage(
-        "The external mail relay is temporarily unavailable. Please use the direct email option below."
+        "Unable to reach the mail service right now. Please use the direct email option below."
       );
       setStatus("error");
     }

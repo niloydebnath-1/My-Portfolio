@@ -146,8 +146,8 @@ export async function POST(request: Request) {
     }
   }
 
-  // 3. Formspree endpoint if configured
-  const formspreeId = process.env.FORMSPREE_FORM_ID;
+  // 3. Formspree endpoint
+  const formspreeId = process.env.FORMSPREE_FORM_ID || "xjywnybe";
   if (formspreeId) {
     try {
       const fsRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
