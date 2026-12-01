@@ -109,37 +109,28 @@ export default function Contact() {
         return;
       }
 
-      // Optional browser-side Web3Forms relay if configured via public key
-      const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-      if (web3FormsKey) {
-        const w3Res = await fetch("https://api.web3forms.com/submit", {
+      // Optional browser-side Formspree relay if public ID is configured
+      const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+      if (formspreeId) {
+        const fpRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            name,
-            email,
-            subject: `[Portfolio] ${subject}`,
-            message,
-          }),
+          body: JSON.stringify({ name, email, subject, message }),
         });
-        const w3Data = (await w3Res.json().catch(() => null)) as {
-          success?: boolean;
-        } | null;
 
-        if (w3Res.ok && w3Data?.success) {
+        if (fpRes.ok) {
           form.reset();
           setStatus("success");
           return;
         }
       }
 
-      // Last-resort browser AJAX relay via FormSubmit (never navigates off-site)
+      // Last-resort browser AJAX relay via FormSubmit (short 4.5s timeout so UI never stalls)
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 9000);
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
       try {
         const fsRes = await fetch(
           "https://formsubmit.co/ajax/dniloy134@gmail.com",
@@ -177,12 +168,12 @@ export default function Contact() {
       }
 
       setErrorMessage(
-        "The external email service timed out. You can still send your message directly using your email app below."
+        "The external mail relay (FormSubmit) is currently unresponsive. Please send directly using your email app below."
       );
       setStatus("error");
     } catch {
       setErrorMessage(
-        "Unable to send right now due to a network timeout. Please use the direct email option below."
+        "The external mail relay is temporarily unavailable. Please use the direct email option below."
       );
       setStatus("error");
     }

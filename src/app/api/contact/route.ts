@@ -80,36 +80,7 @@ export async function POST(request: Request) {
   const textBody = `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`;
   const htmlBody = buildEmailHtml(name, email, subject, message);
 
-  // 1. Resend API (recommended serverless email provider)
-  const resendKey = process.env.RESEND_API_KEY;
-  if (resendKey) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>",
-          to: [recipient],
-          reply_to: email,
-          subject: `[Portfolio] ${subject}`,
-          text: textBody,
-          html: htmlBody,
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-
-      if (res.ok) {
-        return Response.json({ ok: true, provider: "resend" });
-      }
-    } catch {
-      // Fall through to next configured provider
-    }
-  }
-
-  // 2. Direct Gmail SMTP via Nodemailer
+  // 1. Direct Gmail SMTP via Nodemailer (zero third-party relay dependency)
   const gmailPass = process.env.GMAIL_APP_PASSWORD;
   if (gmailPass) {
     try {
@@ -134,47 +105,75 @@ export async function POST(request: Request) {
       return Response.json({ ok: true, provider: "gmail" });
     } catch {
       return Response.json(
-        { ok: false, error: "Email server authentication failed. Please try again later." },
+        {
+          ok: false,
+          error:
+            "Gmail SMTP authentication failed. Check GMAIL_USER and GMAIL_APP_PASSWORD in Vercel.",
+        },
         { status: 502 }
       );
     }
   }
 
-  // 3. Fallback: FormSubmit AJAX relay when no dedicated email credentials are configured
-  try {
-    const relayRes = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        "User-Agent": "Mozilla/5.0 (compatible; PortfolioContact/1.0)",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        _subject: `Portfolio Contact: ${subject}`,
-        message,
-        _captcha: "false",
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
+  // 2. Resend API
+  const resendKey = process.env.RESEND_API_KEY;
+  if (resendKey) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from:
+            process.env.RESEND_FROM_EMAIL ||
+            "Portfolio Contact <onboarding@resend.dev>",
+          to: [recipient],
+          reply_to: email,
+          subject: `[Portfolio] ${subject}`,
+          text: textBody,
+          html: htmlBody,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
 
-    const contentType = relayRes.headers.get("content-type") || "";
-    if (relayRes.ok && contentType.includes("application/json")) {
-      const data = (await relayRes.json().catch(() => null)) as { success?: string | boolean } | null;
-      if (data && (data.success === true || data.success === "true")) {
-        return Response.json({ ok: true, provider: "formsubmit" });
+      if (res.ok) {
+        return Response.json({ ok: true, provider: "resend" });
       }
+    } catch {
+      // Fall through
     }
-  } catch {
-    // FormSubmit timed out or is unreachable
   }
 
+  // 3. Formspree endpoint if configured
+  const formspreeId = process.env.FORMSPREE_FORM_ID;
+  if (formspreeId) {
+    try {
+      const fsRes = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ name, email, subject, message }),
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (fsRes.ok) {
+        return Response.json({ ok: true, provider: "formspree" });
+      }
+    } catch {
+      // Fall through
+    }
+  }
+
+  // No server email credentials configured yet; let browser try client relay immediately without waiting 8s here
   return Response.json(
     {
       ok: false,
       needsClientFallback: true,
-      error: "Email relay is currently busy or unconfigured.",
+      error: "No server email provider configured yet.",
     },
     { status: 503 }
   );
