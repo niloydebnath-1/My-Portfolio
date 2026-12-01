@@ -9,6 +9,24 @@ import SectionHeading from "@/components/section-heading";
 
 export const projects = [
   {
+    title: "Safe Path",
+    category: "Android Safety Application",
+    description:
+      "An Android community hazard reporting and emergency safety prototype built with Kotlin, MVVM, MapLibre maps, and Firebase. Supports CameraX photo capture, GPS tagging, Gemini AI severity analysis, live map markers, and SOS alerts.",
+    image: "/safe-path.jpg",
+    tech: ["Kotlin", "Android", "MVVM", "Firebase", "MapLibre", "Supabase"],
+    features: [
+      "Live Hazard Map",
+      "Gemini AI Analysis",
+      "SOS Emergency Alerts",
+      "CameraX & GPS",
+      "Role-Based Panels",
+      "Community Verification",
+    ],
+    github: "https://github.com/niloydebnath-1/Safe-Path-Android-App",
+    demo: "#",
+  },
+  {
     title: "Niloy Mart",
     category: "Full Stack E-commerce Application",
     description:
@@ -76,24 +94,6 @@ export const projects = [
       "Bonus Management",
     ],
     github: "https://github.com/niloydebnath-1/Garments-Management-System",
-    demo: "#",
-  },
-  {
-    title: "Safe Path",
-    category: "Android Safety Application",
-    description:
-      "An Android community hazard reporting and emergency safety prototype built with Kotlin, MVVM, MapLibre maps, and Firebase. Supports CameraX photo capture, GPS tagging, Gemini AI severity analysis, live map markers, and SOS alerts.",
-    image: "/safe-path.jpg",
-    tech: ["Kotlin", "Android", "MVVM", "Firebase", "MapLibre", "Supabase"],
-    features: [
-      "Live Hazard Map",
-      "Gemini AI Analysis",
-      "SOS Emergency Alerts",
-      "CameraX & GPS",
-      "Role-Based Panels",
-      "Community Verification",
-    ],
-    github: "https://github.com/niloydebnath-1/Safe-Path-Android-App",
     demo: "#",
   },
   {
