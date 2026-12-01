@@ -25,7 +25,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col justify-center px-5 md:px-8 pt-28 pb-10 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center px-5 md:px-8 pt-24 pb-8 overflow-hidden"
     >
       {/* Background effects */}
       <div
@@ -37,7 +37,7 @@ export default function Hero() {
       />
       <div className="absolute inset-0 pointer-events-none grid-bg" />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-8">
+      <div className="relative z-10 max-w-[1200px] mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-10">
         {/* Main content */}
         <div className="max-w-xl w-full">
           {/* Status badge */}
@@ -46,10 +46,91 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="inline-flex items-center gap-2 bg-cyan-400/8 border border-cyan-400/20 rounded-full px-4 py-2 text-sm text-cyan-400 font-mono mb-6"
+            className="inline-flex items-center gap-2 bg-cyan-400/8 border border-cyan-400/20 rounded-full px-4 py-2 text-sm text-cyan-400 font-mono mb-4"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)] animate-pulse" />
             Available for opportunities
+          </motion.div>
+
+          {/* Profile DP — circular with tilted ring & geometric accents */}
+          <motion.div
+            custom={0.5}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="mb-4"
+          >
+            <div className="relative w-[172px] h-[172px] sm:w-[184px] sm:h-[184px] flex items-center justify-center group">
+              {/* Ambient glow */}
+              <div className="absolute inset-3 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/10 to-transparent blur-xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+              {/* Circular portrait */}
+              <div className="relative z-10 w-[140px] h-[140px] sm:w-[150px] sm:h-[150px] rounded-full overflow-hidden bg-[#0c111d] border-2 border-white/10 shadow-[0_14px_40px_rgba(0,0,0,0.55),0_0_0_1px_rgba(6,182,212,0.18)]">
+                <Image
+                  src="/profile.png"
+                  alt="Niloy Debnath"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 140px, 150px"
+                  className="object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Tilted outer ring + top-right +++ + bottom-left ///// */}
+              <svg
+                className="absolute inset-0 w-full h-full z-20 pointer-events-none"
+                viewBox="0 0 355 355"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="dpRingGrad"
+                    x1="30"
+                    y1="30"
+                    x2="325"
+                    y2="325"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.9" />
+                    <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.7" />
+                    <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.9" />
+                  </linearGradient>
+                </defs>
+
+                <ellipse
+                  cx="186"
+                  cy="179"
+                  rx="164"
+                  ry="145"
+                  transform="rotate(-16 186 179)"
+                  stroke="url(#dpRingGrad)"
+                  strokeWidth="3"
+                />
+
+                {/* Top-right 3 '+' accent marks */}
+                <g stroke="#22d3ee" strokeWidth="4.2" strokeLinecap="round">
+                  <line x1="322" y1="26" x2="322" y2="40" />
+                  <line x1="315" y1="33" x2="329" y2="33" />
+
+                  <line x1="302" y1="43" x2="302" y2="57" />
+                  <line x1="295" y1="50" x2="309" y2="50" />
+
+                  <line x1="322" y1="54" x2="322" y2="68" />
+                  <line x1="315" y1="61" x2="329" y2="61" />
+                </g>
+
+                {/* Bottom-left 5 diagonal slash lines ///// */}
+                <g stroke="#38bdf8" strokeWidth="4.2" strokeLinecap="round">
+                  <line x1="14" y1="288" x2="24" y2="270" />
+                  <line x1="26" y1="288" x2="36" y2="270" />
+                  <line x1="38" y1="288" x2="48" y2="270" />
+                  <line x1="50" y1="288" x2="60" y2="270" />
+                  <line x1="62" y1="288" x2="72" y2="270" />
+                </g>
+              </svg>
+            </div>
           </motion.div>
 
           {/* Heading */}
@@ -59,13 +140,13 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
           >
-            <p className="text-gray-400 text-base md:text-lg mb-2 font-light">
+            <p className="text-gray-400 text-base md:text-lg mb-1.5 font-light">
               Hi, I&apos;m
             </p>
-            <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold text-white leading-[1.05] tracking-tight mb-2 text-[clamp(40px,7vw,58px)]">
+            <h1 className="font-[family-name:var(--font-space-grotesk)] font-extrabold text-white leading-[1.05] tracking-tight mb-1.5 text-[clamp(38px,6.5vw,56px)]">
               Niloy Debnath
             </h1>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold leading-[1.05] tracking-tight text-[clamp(32px,5.5vw,48px)]">
+            <h2 className="font-[family-name:var(--font-space-grotesk)] font-extrabold leading-[1.05] tracking-tight text-[clamp(30px,5vw,46px)]">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
                 Full Stack
               </span>{" "}
@@ -79,7 +160,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-6 text-base md:text-[17px] text-gray-400 max-w-lg leading-relaxed font-light"
+            className="mt-4 text-base md:text-[17px] text-gray-400 max-w-lg leading-relaxed font-light"
           >
             Computer Science and Engineering student passionate about building
             scalable web applications, solving real-world problems, and creating
@@ -92,7 +173,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-10 flex flex-wrap gap-3 items-center"
+            className="mt-7 flex flex-wrap gap-3 items-center"
           >
             <Button asChild>
               <a href="#projects">
@@ -110,7 +191,7 @@ export default function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="mt-8 flex items-center gap-4"
+            className="mt-6 flex items-center gap-4"
           >
             <a
               href="https://github.com/niloydebnath-1"
@@ -140,56 +221,35 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right showcase: Profile DP + Stats cards */}
+        {/* Stats cards — desktop */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="order-first md:order-none flex items-center justify-center gap-5 shrink-0"
+          transition={{ duration: 0.7, delay: 0.55 }}
+          className="hidden md:flex md:flex-col gap-5 shrink-0 md:mr-4 xl:mr-0"
         >
-          {/* Portrait card */}
-          <div className="relative group">
-            <div className="absolute -inset-3 rounded-[32px] bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-transparent blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            <div className="relative p-[1.5px] rounded-[26px] bg-gradient-to-br from-cyan-400/50 via-white/10 to-blue-500/40 shadow-[0_20px_50px_rgba(6,182,212,0.12)]">
-              <div className="relative w-44 h-56 sm:w-52 sm:h-64 md:w-60 md:h-[300px] lg:w-[270px] lg:h-[340px] rounded-[24.5px] overflow-hidden bg-[#0c111d]">
-                <Image
-                  src="/profile.png"
-                  alt="Niloy Debnath"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 176px, (max-width: 768px) 208px, (max-width: 1024px) 240px, 270px"
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/70 via-transparent to-transparent pointer-events-none" />
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="glass-card px-8 py-6 text-center min-w-[148px] hover:-translate-x-1"
+            >
+              <div className="font-[family-name:var(--font-space-grotesk)] text-4xl font-extrabold gradient-text leading-none">
+                {stat.value}
+              </div>
+              <div className="text-xs text-gray-500 mt-2 uppercase tracking-widest">
+                {stat.label}
               </div>
             </div>
-          </div>
-
-          {/* Stats cards — desktop */}
-          <div className="hidden lg:flex lg:flex-col gap-4">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="glass-card px-7 py-5 text-center min-w-[140px] hover:-translate-x-1"
-              >
-                <div className="font-[family-name:var(--font-space-grotesk)] text-4xl font-extrabold gradient-text leading-none">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-gray-500 mt-2 uppercase tracking-widest">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </motion.div>
       </div>
 
-      {/* Mobile & tablet stats */}
+      {/* Mobile stats */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.5 }}
-        className="relative z-10 flex lg:hidden gap-3 mt-8 max-w-[1200px] mx-auto w-full"
+        className="relative z-10 flex md:hidden gap-3 mt-8 max-w-[1200px] mx-auto w-full"
       >
         {stats.map((stat) => (
           <div
